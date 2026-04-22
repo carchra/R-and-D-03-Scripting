@@ -36,7 +36,44 @@ def scan_folder():
     progress["value"] = 0
     progress["maximum"] = total_files
 
-    suspicious_words = [ ... ]  # keep your list exactly as-is
+    suspicious_words = [
+        # Urgency / Pressure
+        "urgent", "immediately", "asap", "action required", "important", "alert",
+
+        # Account / Security
+        "account", "account suspended", "account locked", "verify", "verification",
+        "confirm", "security alert", "unauthorized", "suspicious activity",
+
+        # Credentials
+        "password", "username", "login", "signin", "credentials", "reset password",
+
+        # Financial / Banking
+        "bank", "credit card", "debit card", "payment", "transaction",
+        "billing", "invoice", "refund", "transfer", "wire", "deposit",
+
+        # Threat / Fear
+        "suspended", "terminated", "blocked", "restricted", "penalty",
+        "legal action", "fine", "court", "lawsuit",
+
+        # Links / Actions
+        "click here", "click below", "open link", "download", "attachment",
+        "update", "upgrade", "install", "access now",
+
+        # Personal Info Requests
+        "ssn", "social security", "date of birth", "dob", "pin",
+        "otp", "verification code", "security code",
+
+        # Prize / Scam
+        "winner", "won", "prize", "lottery", "free", "gift",
+        "claim now", "limited offer",
+
+        # Email Tricks
+        "dear user", "dear customer", "official notice", "final warning",
+
+        # Tech / IT Scams
+        "virus detected", "malware", "system infected", "technical support",
+        "remote access", "support team"
+    ]
 
     def process_file(index):
         if index >= total_files:
